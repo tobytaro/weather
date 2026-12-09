@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日天气 · Weather</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-clear-day">
+  <div class="app">
+    <header class="topbar">
+      <form id="search-form" class="search-box" autocomplete="off">
+        <input
+          id="city-input"
+          type="text"
+          placeholder="搜索城市（如：香港、东京、伦敦）"
+          aria-label="搜索城市"
+        />
+        <button type="submit" class="btn-icon" title="搜索">搜索</button>
+      </form>
+      <div class="actions">
+        <button id="locate-btn" class="btn-ghost" title="使用当前位置">定位</button>
+        <button id="refresh-btn" class="btn-ghost" title="刷新天气">刷新</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+    <main id="weather-main" class="weather-main">
+      <section class="hero-card">
+        <div class="hero-header">
+          <div>
+            <h1 id="location-name" class="location-name">正在定位...</h1>
+            <p id="current-date" class="current-date">--</p>
+          </div>
+          <div id="weather-icon" class="weather-icon" aria-hidden="true">☀️</div>
+        </div>
+
+        <div class="hero-temp-row">
+          <div class="temp-display">
+            <span id="current-temp" class="temp-value">--</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="condition-block">
+            <div id="weather-desc" class="weather-desc">加载中</div>
+            <div id="temp-range" class="temp-range">最高 --° / 最低 --°</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-label">体感温度</span>
+            <span id="feels-like" class="metric-value">--°C</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">相对湿度</span>
+            <span id="humidity" class="metric-value">--%</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">风速</span>
+            <span id="wind-speed" class="metric-value">-- km/h</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">降水概率</span>
+            <span id="precip-prob" class="metric-value">--%</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">紫外线指数</span>
+            <span id="uv-index" class="metric-value">--</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">日出 / 日落</span>
+            <span id="sun-times" class="metric-value">-- / --</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="hourly-card">
+        <div class="section-header">
+          <h2>今日逐小时预报</h2>
+          <span id="updated-at" class="updated-at"></span>
+        </div>
+        <div id="hourly-list" class="hourly-list">
+          <!-- 动态填充 -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      数据来源：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（无需 API Key）
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
