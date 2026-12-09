@@ -3,81 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今日天气 · Weather</title>
+  <title>そら天気 · 今日天气</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="theme-clear-day">
+  <!-- 日漫天空背景装饰层 -->
+  <div class="anime-sky-layer" aria-hidden="true">
+    <div class="halftone-overlay"></div>
+    <div class="sky-rays"></div>
+    <div class="sky-clouds">
+      <div class="anime-cloud cloud-1"></div>
+      <div class="anime-cloud cloud-2"></div>
+      <div class="anime-cloud cloud-3"></div>
+    </div>
+    <div class="sky-stars">
+      <span class="star s1">✦</span>
+      <span class="star s2">✧</span>
+      <span class="star s3">✦</span>
+      <span class="star s4">★</span>
+      <span class="star s5">✧</span>
+      <span class="star s6">✦</span>
+    </div>
+    <div class="sky-rain"></div>
+    <div class="sky-snow"></div>
+  </div>
+
   <div class="app">
     <header class="topbar">
+      <div class="brand-badge" aria-label="そら天気">
+        <span class="brand-jp">そら天気</span>
+        <span class="brand-tag">VOL.01</span>
+      </div>
+
       <form id="search-form" class="search-box" autocomplete="off">
+        <span class="search-prefix" aria-hidden="true">🔍</span>
         <input
           id="city-input"
           type="text"
-          placeholder="搜索城市（如：香港、东京、伦敦）"
+          placeholder="搜索城市（东京、香港、京都…）"
           aria-label="搜索城市"
         />
-        <button type="submit" class="btn-icon" title="搜索">搜索</button>
+        <button type="submit" class="btn-comic btn-search" title="搜索">GO!</button>
       </form>
+
       <div class="actions">
-        <button id="locate-btn" class="btn-ghost" title="使用当前位置">定位</button>
-        <button id="refresh-btn" class="btn-ghost" title="刷新天气">刷新</button>
+        <button id="locate-btn" class="btn-comic btn-locate" title="使用当前位置">
+          <span>📍</span> 定位
+        </button>
+        <button id="refresh-btn" class="btn-comic btn-refresh" title="刷新天气">
+          <span>↻</span> 刷新
+        </button>
       </div>
     </header>
 
     <div id="status-banner" class="status-banner hidden" role="status"></div>
 
     <main id="weather-main" class="weather-main">
-      <section class="hero-card">
-        <div class="hero-header">
-          <div>
+      <!-- 主漫画分镜面板 -->
+      <section class="manga-panel hero-card">
+        <div class="panel-corner-tag">TODAY'S FORECAST</div>
+
+        <div class="hero-top">
+          <div class="location-wrap">
+            <div class="location-pill">
+              <span class="pill-dot"></span>
+              <span id="current-date" class="current-date">--</span>
+            </div>
             <h1 id="location-name" class="location-name">正在定位...</h1>
-            <p id="current-date" class="current-date">--</p>
+            <div class="temp-hero-row">
+              <div class="temp-display">
+                <span id="current-temp" class="temp-value">--</span>
+                <span class="temp-unit">°C</span>
+              </div>
+              <div class="condition-stack">
+                <span id="weather-desc" class="weather-desc-badge">加载中</span>
+                <div id="temp-range" class="temp-range">MAX --° / MIN --°</div>
+              </div>
+            </div>
           </div>
-          <div id="weather-icon" class="weather-icon" aria-hidden="true">☀️</div>
+
+          <div class="mascot-stage">
+            <div id="sfx-badge" class="sfx-badge" aria-hidden="true">ピカッ!</div>
+            <div id="weather-icon" class="weather-icon-stage" aria-hidden="true"></div>
+          </div>
         </div>
 
-        <div class="hero-temp-row">
-          <div class="temp-display">
-            <span id="current-temp" class="temp-value">--</span>
-            <span class="temp-unit">°C</span>
-          </div>
-          <div class="condition-block">
-            <div id="weather-desc" class="weather-desc">加载中</div>
-            <div id="temp-range" class="temp-range">最高 --° / 最低 --°</div>
-          </div>
+        <!-- 漫画对话框：今日天气小贴士 -->
+        <div class="speech-bubble" aria-live="polite">
+          <span class="bubble-label">天气君</span>
+          <p id="weather-tip" class="bubble-text">正在观测今日天空状态，请稍等一下哦～</p>
         </div>
 
+        <!-- 六宫格漫画数据面板 -->
         <div class="metrics-grid">
-          <div class="metric-item">
-            <span class="metric-label">体感温度</span>
+          <div class="metric-item accent-coral">
+            <div class="metric-head">
+              <span class="metric-emoji" aria-hidden="true">🌡️</span>
+              <span class="metric-label">体感温度</span>
+            </div>
             <span id="feels-like" class="metric-value">--°C</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-label">相对湿度</span>
+
+          <div class="metric-item accent-sky">
+            <div class="metric-head">
+              <span class="metric-emoji" aria-hidden="true">💧</span>
+              <span class="metric-label">相对湿度</span>
+            </div>
             <span id="humidity" class="metric-value">--%</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-label">风速</span>
+
+          <div class="metric-item accent-mint">
+            <div class="metric-head">
+              <span class="metric-emoji" aria-hidden="true">🍃</span>
+              <span class="metric-label">风速</span>
+            </div>
             <span id="wind-speed" class="metric-value">-- km/h</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-label">降水概率</span>
+
+          <div class="metric-item accent-indigo">
+            <div class="metric-head">
+              <span class="metric-emoji" aria-hidden="true">☂️</span>
+              <span class="metric-label">降水概率</span>
+            </div>
             <span id="precip-prob" class="metric-value">--%</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-label">紫外线指数</span>
+
+          <div class="metric-item accent-sun">
+            <div class="metric-head">
+              <span class="metric-emoji" aria-hidden="true">✨</span>
+              <span class="metric-label">紫外线指数</span>
+            </div>
             <span id="uv-index" class="metric-value">--</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-label">日出 / 日落</span>
+
+          <div class="metric-item accent-peach">
+            <div class="metric-head">
+              <span class="metric-emoji" aria-hidden="true">🌅</span>
+              <span class="metric-label">日出 / 日落</span>
+            </div>
             <span id="sun-times" class="metric-value">-- / --</span>
           </div>
         </div>
       </section>
 
-      <section class="hourly-card">
+      <!-- 逐小时漫画分镜条 -->
+      <section class="manga-panel hourly-card">
         <div class="section-header">
-          <h2>今日逐小时预报</h2>
+          <div class="section-title-group">
+            <span class="chapter-pill">24H</span>
+            <h2>今日逐小时分镜预报</h2>
+          </div>
           <span id="updated-at" class="updated-at"></span>
         </div>
         <div id="hourly-list" class="hourly-list">
@@ -87,7 +168,9 @@
     </main>
 
     <footer class="footer">
-      数据来源：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（无需 API Key）
+      <span class="footer-pill">
+        数据来源：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · そら天気 Anime Edition
+      </span>
     </footer>
   </div>
 

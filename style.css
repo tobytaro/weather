@@ -1,12 +1,84 @@
 :root {
-  --card-bg: rgba(255, 255, 255, 0.16);
-  --card-border: rgba(255, 255, 255, 0.25);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.8);
-  --text-muted: rgba(255, 255, 255, 0.65);
-  --radius-lg: 24px;
+  --ink: #1e1b2e;
+  --paper: #fffdf5;
+  --paper-alt: #fff7df;
+  --shadow-lg: 6px 6px 0 var(--ink);
+  --shadow-md: 4px 4px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --radius-xl: 26px;
+  --radius-lg: 18px;
   --radius-md: 14px;
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --border-w: 3px;
+
+  /* 默认晴天主题变量 */
+  --sky-bg: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 48%, #fef3c7 100%);
+  --accent-primary: #ff6b6b;
+  --accent-secondary: #ffd93d;
+  --accent-badge: #38bdf8;
+  --sfx-bg: #ff6b6b;
+  --sfx-text: #ffffff;
+  --halftone: rgba(30, 27, 46, 0.08);
+}
+
+/* ===== 动态日漫天气主题 ===== */
+body.theme-clear-day {
+  --sky-bg: linear-gradient(180deg, #2da4f4 0%, #75d5ff 54%, #fff2b2 100%);
+  --accent-primary: #ff6b6b;
+  --accent-secondary: #ffe066;
+  --accent-badge: #38bdf8;
+  --sfx-bg: #ff5964;
+  --sfx-text: #fffdf5;
+}
+
+body.theme-clear-night {
+  --sky-bg: linear-gradient(180deg, #161b40 0%, #2a2f6c 55%, #5b4b8a 100%);
+  --paper: #fcfaff;
+  --paper-alt: #f3efff;
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #fde047;
+  --accent-badge: #6366f1;
+  --sfx-bg: #fde047;
+  --sfx-text: #1e1b2e;
+  --halftone: rgba(255, 255, 255, 0.09);
+}
+
+body.theme-cloudy {
+  --sky-bg: linear-gradient(180deg, #749bc2 0%, #a5c4d4 55%, #e8eef5 100%);
+  --accent-primary: #4f86c6;
+  --accent-secondary: #ffd166;
+  --accent-badge: #60a5fa;
+  --sfx-bg: #5c7cfa;
+  --sfx-text: #ffffff;
+}
+
+body.theme-rain {
+  --sky-bg: linear-gradient(180deg, #2b4c7e 0%, #4b7bec 52%, #9bc4e2 100%);
+  --accent-primary: #3b82f6;
+  --accent-secondary: #7dd3fc;
+  --accent-badge: #2563eb;
+  --sfx-bg: #0ea5e9;
+  --sfx-text: #ffffff;
+  --halftone: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-snow {
+  --sky-bg: linear-gradient(180deg, #7fb3d5 0%, #c6e2f5 55%, #f4f9ff 100%);
+  --accent-primary: #38bdf8;
+  --accent-secondary: #f9a8d4;
+  --accent-badge: #0ea5e9;
+  --sfx-bg: #38bdf8;
+  --sfx-text: #ffffff;
+}
+
+body.theme-storm {
+  --sky-bg: linear-gradient(180deg, #1b1f3b 0%, #37306b 55%, #66347f 100%);
+  --paper: #fffdf7;
+  --accent-primary: #f59e0b;
+  --accent-secondary: #fde047;
+  --accent-badge: #7c3aed;
+  --sfx-bg: #facc15;
+  --sfx-text: #1e1b2e;
+  --halftone: rgba(255, 255, 255, 0.08);
 }
 
 * {
@@ -17,74 +89,307 @@
 
 body {
   min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  color: var(--text-primary);
-  transition: background 0.6s ease;
+  font-family: "M PLUS Rounded 1c", "Noto Sans SC", "Hiragino Maru Gothic ProN",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--sky-bg);
+  background-attachment: fixed;
+  transition: background 0.5s ease;
   display: flex;
   justify-content: center;
-  padding: 28px 18px;
+  padding: 26px 16px 36px;
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* 动态天气主题背景 */
-body.theme-clear-day {
-  background: linear-gradient(155deg, #2b7de9 0%, #56a8f5 52%, #8ac9ff 100%);
-}
-body.theme-clear-night {
-  background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #334155 100%);
-}
-body.theme-cloudy {
-  background: linear-gradient(155deg, #4b6584 0%, #778ca3 55%, #95afc0 100%);
-}
-body.theme-rain {
-  background: linear-gradient(155deg, #1f3a52 0%, #345673 55%, #4f7391 100%);
-}
-body.theme-snow {
-  background: linear-gradient(155deg, #5f7c99 0%, #8fa8c2 55%, #b8cde0 100%);
-}
-body.theme-storm {
-  background: linear-gradient(155deg, #1b2432 0%, #2c3e50 55%, #4a5568 100%);
+/* ===== 日漫天空装饰层 ===== */
+.anime-sky-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
 }
 
+/* 漫画网点纹理 (Halftone) */
+.halftone-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--halftone) 1.6px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+
+/* 晴天漫画集中线光束 */
+.sky-rays {
+  position: absolute;
+  top: -160px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.16) 0deg 10deg,
+    transparent 10deg 22deg
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: spinSlow 48s linear infinite;
+}
+
+body.theme-clear-day .sky-rays {
+  opacity: 1;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 动画云朵 */
+.sky-clouds {
+  position: absolute;
+  inset: 0;
+}
+
+.anime-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.86);
+  border: 3px solid rgba(30, 27, 46, 0.22);
+  border-radius: 999px;
+  box-shadow: 0 8px 0 rgba(30, 27, 46, 0.08);
+  animation: driftCloud 34s ease-in-out infinite alternate;
+}
+
+.anime-cloud::before,
+.anime-cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 170px;
+  height: 54px;
+  top: 7%;
+  left: 5%;
+}
+.cloud-1::before {
+  width: 72px;
+  height: 72px;
+  top: -34px;
+  left: 24px;
+}
+.cloud-1::after {
+  width: 52px;
+  height: 52px;
+  top: -22px;
+  right: 26px;
+}
+
+.cloud-2 {
+  width: 140px;
+  height: 44px;
+  top: 18%;
+  right: 7%;
+  animation-duration: 28s;
+  animation-delay: -8s;
+}
+.cloud-2::before {
+  width: 58px;
+  height: 58px;
+  top: -28px;
+  left: 22px;
+}
+.cloud-2::after {
+  width: 42px;
+  height: 42px;
+  top: -18px;
+  right: 20px;
+}
+
+.cloud-3 {
+  width: 210px;
+  height: 62px;
+  bottom: 10%;
+  left: 10%;
+  opacity: 0.65;
+  animation-duration: 42s;
+}
+.cloud-3::before {
+  width: 84px;
+  height: 84px;
+  top: -40px;
+  left: 36px;
+}
+.cloud-3::after {
+  width: 64px;
+  height: 64px;
+  top: -26px;
+  right: 34px;
+}
+
+body.theme-clear-night .anime-cloud,
+body.theme-storm .anime-cloud {
+  background: rgba(148, 163, 184, 0.25);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes driftCloud {
+  0% { transform: translateX(-18px); }
+  100% { transform: translateX(36px); }
+}
+
+/* 夜间星星 */
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+body.theme-clear-night .sky-stars {
+  opacity: 1;
+}
+
+.star {
+  position: absolute;
+  color: #fde047;
+  font-size: 20px;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.8);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.s1 { top: 8%; left: 16%; font-size: 24px; }
+.s2 { top: 14%; right: 20%; animation-delay: 0.6s; }
+.s3 { top: 28%; left: 8%; font-size: 16px; animation-delay: 1.2s; }
+.s4 { top: 22%; right: 10%; font-size: 18px; animation-delay: 1.8s; }
+.s5 { top: 55%; left: 6%; animation-delay: 0.9s; }
+.s6 { top: 45%; right: 8%; font-size: 22px; animation-delay: 1.5s; }
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+  50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+}
+
+/* 漫画斜雨线 */
+.sky-rain {
+  position: absolute;
+  inset: -40px;
+  opacity: 0;
+  background-image: repeating-linear-gradient(
+    -75deg,
+    transparent 0 26px,
+    rgba(255, 255, 255, 0.28) 26px 28px
+  );
+  transition: opacity 0.4s ease;
+}
+
+body.theme-rain .sky-rain,
+body.theme-storm .sky-rain {
+  opacity: 1;
+}
+
+/* 雪花纹理 */
+.sky-snow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle, #ffffff 3px, transparent 3.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 2px, transparent 2.5px);
+  background-size: 72px 72px, 46px 46px;
+  background-position: 0 0, 22px 28px;
+  transition: opacity 0.4s ease;
+}
+
+body.theme-snow .sky-snow {
+  opacity: 0.9;
+}
+
+/* ===== 主应用容器 ===== */
 .app {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 760px;
+  max-width: 800px;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
+/* ===== 顶部导航栏 ===== */
 .topbar {
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-secondary);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1.5deg);
+  flex-shrink: 0;
+}
+
+.brand-jp {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.brand-tag {
+  background: var(--ink);
+  color: #fffdf5;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
 }
 
 .search-box {
   flex: 1;
   min-width: 220px;
   display: flex;
+  align-items: center;
   gap: 8px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--paper);
+  border: var(--border-w) solid var(--ink);
   border-radius: 999px;
-  padding: 6px 6px 6px 16px;
+  padding: 5px 6px 5px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-prefix {
+  font-size: 15px;
+  flex-shrink: 0;
 }
 
 .search-box input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
-  color: var(--text-primary);
+  color: var(--ink);
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 700;
 }
 
 .search-box input::placeholder {
-  color: var(--text-muted);
+  color: #7c7791;
+  font-weight: 500;
 }
 
 .actions {
@@ -92,135 +397,307 @@ body.theme-storm {
   gap: 8px;
 }
 
-.btn-icon,
-.btn-ghost {
-  border: none;
-  cursor: pointer;
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
+/* 漫画按压质感按钮 */
+.btn-comic {
+  border: var(--border-w) solid var(--ink);
   border-radius: 999px;
-  padding: 8px 16px;
-  transition: background 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
 }
 
-.btn-icon {
-  background: rgba(255, 255, 255, 0.24);
+.btn-search {
+  background: var(--accent-primary);
+  color: #ffffff;
+  padding: 6px 14px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-.btn-ghost {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.btn-locate {
+  background: #a7f3d0;
 }
 
-.btn-icon:hover,
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.32);
+.btn-refresh {
+  background: #fde68a;
 }
 
-.btn-icon:active,
-.btn-ghost:active {
-  transform: scale(0.97);
+.btn-comic:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
+.btn-comic:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* 状态提示条 */
 .status-banner {
-  background: rgba(15, 23, 42, 0.35);
-  border: 1px solid var(--card-border);
+  background: #fef08a;
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
   border-radius: var(--radius-md);
   padding: 10px 16px;
   font-size: 13px;
-  color: var(--text-secondary);
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
 }
 
 .status-banner.hidden {
   display: none;
 }
 
+/* ===== 漫画分镜大卡片 ===== */
 .weather-main {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
-.hero-card,
-.hourly-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: var(--radius-lg);
+.manga-panel {
+  position: relative;
+  background: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-xl);
   padding: 26px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-lg);
 }
 
-.hero-header {
+/* 角落漫画标签 */
+.panel-corner-tag {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  background: var(--ink);
+  color: #ffe066;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+/* ===== Hero 上半区 ===== */
+.hero-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.location-name {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.location-wrap {
+  flex: 1;
+  min-width: 240px;
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--paper-alt);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2px solid var(--ink);
 }
 
 .current-date {
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  color: #4a4563;
 }
 
-.weather-icon {
-  font-size: 56px;
-  line-height: 1;
+.location-name {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
-.hero-temp-row {
+.temp-hero-row {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
   flex-wrap: wrap;
-  gap: 16px;
-  margin: 22px 0 26px;
 }
 
 .temp-display {
   display: flex;
   align-items: flex-start;
-  line-height: 1;
+  line-height: 0.95;
 }
 
 .temp-value {
-  font-size: 76px;
-  font-weight: 300;
+  font-size: 82px;
+  font-weight: 900;
   letter-spacing: -0.04em;
+  color: var(--accent-primary);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 5px 5px 0 var(--ink);
 }
 
 .temp-unit {
-  font-size: 24px;
-  margin-top: 10px;
-  color: var(--text-secondary);
+  font-size: 26px;
+  font-weight: 900;
+  margin-top: 8px;
+  margin-left: 2px;
+  color: var(--ink);
 }
 
-.condition-block {
-  text-align: right;
+.condition-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.weather-desc {
-  font-size: 22px;
-  font-weight: 500;
+.weather-desc-badge {
+  display: inline-block;
+  width: fit-content;
+  background: var(--accent-secondary);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 5px 14px;
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1.5deg);
 }
 
 .temp-range {
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 800;
+  color: #4a4563;
 }
 
+/* 右侧日漫天气吉祥物舞台 */
+.mascot-stage {
+  position: relative;
+  width: 172px;
+  height: 172px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, #fff4cc 0%, #fde68a 58%, transparent 59%);
+  border-radius: 50%;
+}
+
+body.theme-clear-night .mascot-stage,
+body.theme-storm .mascot-stage {
+  background: radial-gradient(circle at 50% 50%, #ede9fe 0%, #c4b5fd 58%, transparent 59%);
+}
+
+body.theme-rain .mascot-stage,
+body.theme-snow .mascot-stage {
+  background: radial-gradient(circle at 50% 50%, #e0f2fe 0%, #bae6fd 58%, transparent 59%);
+}
+
+.weather-icon-stage {
+  width: 146px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mascotFloat 3.2s ease-in-out infinite;
+}
+
+.weather-icon-stage svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(4px 4px 0 rgba(30, 27, 46, 0.16));
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* 漫画拟声词贴纸 */
+.sfx-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  z-index: 2;
+  background: var(--sfx-bg);
+  color: var(--sfx-text);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(9deg);
+}
+
+/* ===== 漫画对话框 ===== */
+.speech-bubble {
+  position: relative;
+  margin: 22px 0 22px;
+  background: var(--paper-alt);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 18px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: 72px;
+  width: 18px;
+  height: 18px;
+  background: var(--paper-alt);
+  border-top: var(--border-w) solid var(--ink);
+  border-left: var(--border-w) solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.bubble-label {
+  flex-shrink: 0;
+  background: var(--accent-badge);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.bubble-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ===== 六宫格漫画数据卡片 ===== */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -228,106 +705,254 @@ body.theme-storm {
 }
 
 .metric-item {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 13px 15px;
   display: flex;
   flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+}
+
+.metric-item:hover {
+  transform: translateY(-2px);
+}
+
+.accent-coral { background: #ffe4e6; }
+.accent-sky { background: #e0f2fe; }
+.accent-mint { background: #d1fae5; }
+.accent-indigo { background: #e0e7ff; }
+.accent-sun { background: #fef3c7; }
+.accent-peach { background: #ffedd5; }
+
+.metric-head {
+  display: flex;
+  align-items: center;
   gap: 6px;
+}
+
+.metric-emoji {
+  font-size: 15px;
 }
 
 .metric-label {
   font-size: 12px;
-  color: var(--text-muted);
+  font-weight: 800;
+  color: #4a4563;
 }
 
 .metric-value {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
 }
 
+/* ===== 逐小时分镜卡片 ===== */
 .section-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chapter-pill {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .section-header h2 {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
 }
 
 .updated-at {
   font-size: 12px;
-  color: var(--text-muted);
+  font-weight: 800;
+  color: #6b6684;
+  background: var(--paper-alt);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
 }
 
 .hourly-list {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  padding: 8px 4px 12px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.hourly-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.hourly-list::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 999px;
 }
 
 .hour-item {
-  flex: 0 0 74px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-md);
-  padding: 12px 8px;
+  position: relative;
+  flex: 0 0 84px;
+  background: #ffffff;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 13px 8px 11px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   text-align: center;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.hour-item:hover {
+  transform: translateY(-3px);
 }
 
 .hour-item.is-now {
-  background: rgba(255, 255, 255, 0.24);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: #ffe066;
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.hour-item.is-now::before {
+  content: "NOW!";
+  position: absolute;
+  top: -11px;
+  background: #ff5964;
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 7px;
+  letter-spacing: 0.04em;
 }
 
 .hour-time {
   font-size: 12px;
-  color: var(--text-secondary);
+  font-weight: 800;
+  color: #4a4563;
+}
+
+.hour-item.is-now .hour-time {
+  color: var(--ink);
 }
 
 .hour-icon {
-  font-size: 22px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hour-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .hour-temp {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
 }
 
 .hour-rain {
   font-size: 11px;
-  color: #bae6fd;
+  font-weight: 800;
+  color: #0284c7;
+  min-height: 16px;
 }
 
+/* ===== 页脚 ===== */
 .footer {
   text-align: center;
+  margin-top: 2px;
+}
+
+.footer-pill {
+  display: inline-block;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 16px;
   font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 4px;
+  font-weight: 800;
+  color: #4a4563;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .footer a {
-  color: var(--text-secondary);
+  color: var(--accent-primary);
   text-decoration: underline;
+  font-weight: 900;
 }
 
-@media (max-width: 600px) {
+/* ===== 响应式适配 ===== */
+@media (max-width: 640px) {
+  body {
+    padding: 18px 12px 28px;
+  }
+
+  .manga-panel {
+    padding: 22px 16px 18px;
+  }
+
+  .brand-badge {
+    transform: none;
+  }
+
+  .hero-top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .mascot-stage {
+    align-self: center;
+    width: 152px;
+    height: 152px;
+  }
+
+  .weather-icon-stage {
+    width: 132px;
+    height: 132px;
+  }
+
+  .speech-bubble::before {
+    right: auto;
+    left: 44px;
+  }
+
+  .location-name {
+    font-size: 26px;
+  }
+
+  .temp-value {
+    font-size: 68px;
+  }
+
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .temp-value {
-    font-size: 62px;
-  }
-  .condition-block {
-    text-align: left;
   }
 }
